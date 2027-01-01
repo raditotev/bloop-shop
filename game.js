@@ -45,8 +45,8 @@ function render() {
 function ask() {
   if (busy) return;
   if (!paying) return K.say(K.t('Здравей! Искам ', 'Hello! I would like ') + list(Object.entries(order).map(([e, n]) => many(e, n))));
-  if (served < 3) return K.say(K.t(`Струва ${euro(total())}. Сложи монетите.`, `That is ${euro(total())}. Put in the coins.`));
-  return K.say(K.t('Колко струва всичко? Сметни и сложи парите.', 'How much is it all together? Add it up and put in the money.'));
+  if (served < 3) return K.say(K.t(`Струва ${euro(total())}. Сложѝ монетите.`, `That is ${euro(total())}. Put in the coins.`));
+  return K.say(K.t('Колко струва всичко? Сметни и сложѝ парите.', 'How much is it all together? Add it up and put in the money.'));
 }
 function next() { newOrder(); render(); ask(); }
 
@@ -60,7 +60,7 @@ async function check() {
     paying = true; slips = 0; K.sfx.star(); render(); return ask();
   }
   const d = total() - sum(paid);
-  if (d) return wrong(d > 0 ? K.t('Не стигат. Сложи още.', 'Not enough yet. Add some more.') + (slips ? '|' + K.t(`Трябват още ${euro(d)}.`, `You need ${euro(d)} more.`) : '') : K.t('Това е повече. Върни малко.', 'That is too much. Take some back.') + (slips ? '|' + K.t(`Върни ${euro(-d)}.`, `Take back ${euro(-d)}.`) : ''));
+  if (d) return wrong(d > 0 ? K.t('Не стигат. Сложѝ още.', 'Not enough yet. Add some more.') + (slips ? '|' + K.t(`Трябват още ${euro(d)}.`, `You need ${euro(d)} more.`) : '') : K.t('Това е повече. Върни малко.', 'That is too much. Take some back.') + (slips ? '|' + K.t(`Върни ${euro(-d)}.`, `Take back ${euro(-d)}.`) : ''));
   busy = true; served++; K.store.set('bloop-shop', served);
   K.stars((served - 1) % LOT + 1, LOT); K.sfx.star(); K.burst($('#who')); $('#who .bloop').classList.add('glad');
   await K.say(K.t(`${euro(total())}. Точно! Благодаря!`, `${euro(total())}. Just right! Thank you!`).replace(/^./, c => c.toUpperCase()));
