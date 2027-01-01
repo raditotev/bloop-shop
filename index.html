@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Bloop Shop</title>
+<meta name="description" content="Count the shopping and pay in euro. A counting and adding game for ages 6 to 7, in Bulgarian and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffcf9e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='55' rx='46' ry='40' fill='%23ffd23f'/%3E%3Ccircle cx='33' cy='45' r='14' fill='%23fff'/%3E%3Ccircle cx='67' cy='45' r='14' fill='%23fff'/%3E%3Ccircle cx='35' cy='46' r='8' fill='%234b2456'/%3E%3Ccircle cx='65' cy='46' r='8' fill='%234b2456'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--sky:#ffcf9e}
+#stage{display:grid;grid-template:1fr auto/minmax(0,2fr) minmax(0,3fr);gap:10px 16px;padding:0 max(14px,2cqw)}
+#who{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0}
+#who .bloop{height:min(34cqh,34cqw);max-width:100%;flex:none}
+#who .bloop.glad{animation:hop .35s 6 alternate}
+#order{background:#fff;border-radius:26px;padding:12px 20px;margin-bottom:16px;position:relative;display:flex;flex-direction:column;gap:4px;min-height:0}
+#order::after{content:"";position:absolute;bottom:-14px;left:50%;border:14px solid transparent;border-top-color:#fff;border-bottom:0;translate:-50% 0}
+.want{display:flex;align-items:center;gap:10px;font-size:clamp(26px,7cqmin,52px);line-height:1.15}
+.want i,.chip i,.item i{font-style:normal}
+#shop{background:#a5563f;border-radius:24px;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:12px;min-height:0;align-self:stretch}
+.item{background:#ffe9cf;border-radius:16px;border-bottom:8px solid #7d3c2c;font-size:min(15cqh,9cqw);line-height:1;position:relative;min-height:0;display:grid;place-items:center}
+.item:active{transform:scale(.95)}
+.item b{position:absolute;right:6px;bottom:4px;font-size:clamp(14px,2.6cqmin,20px);line-height:1;background:var(--honey);padding:5px 8px;border-radius:10px}
+#till{background:#5f8f86;border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0;justify-content:space-between}
+#bill{background:#fff;border-radius:10px;padding:8px 16px;font-size:clamp(18px,4.6cqmin,32px);display:flex;flex-direction:column}
+#bill div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#bill .sum{border-top:4px dotted var(--ink)}
+#bill small{font-size:.7em;letter-spacing:-.12em}
+#coins{display:flex;justify-content:space-around;align-items:center;gap:8px}
+.coin{width:min(19cqh,11cqw);aspect-ratio:1;border-radius:50%;background:#f4c64e;border:min(1.6cqh,1cqw) solid #d8d8de;font-size:min(9cqh,5cqw);display:grid;place-items:center;box-shadow:0 5px 0 #0003;flex:none}
+.coin.c2{background:#dcdce2;border-color:#e9b93d;width:min(22cqh,12.5cqw)}
+.coin.c5,.coin.c10{border-radius:10px;aspect-ratio:1.7;width:min(28cqh,15cqw);background:#c9d6cf;border:4px solid #fff}
+.coin.c10{background:#f3a9a0}
+.coin:active{transform:translateY(4px)}
+#desk{grid-column:1/-1;display:flex;align-items:center;gap:14px;background:#a5563f;border-radius:24px;padding:10px 14px;min-height:min(26cqh,108px)}
+#tray{flex:1;display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:60px;background:#ffffff38;border-radius:18px;padding:4px 10px}
+.chip{font-size:clamp(28px,7cqmin,46px);line-height:1.1;min-width:40px}
+#tray .coin{width:54px;font-size:22px;border-width:5px}#tray .c2{width:60px}#tray .c5,#tray .c10{width:80px}
+#count{font-size:clamp(24px,6cqmin,42px);color:var(--cream);white-space:nowrap}
+@container (max-aspect-ratio:1/1){#who .bloop{height:min(20cqh,30cqw)}#order{padding:8px 12px}}
+@media(max-aspect-ratio:1/1){#stage{grid-template:auto 1fr auto/1fr}#who{flex-direction:row-reverse;gap:22px;justify-content:center;align-items:center}#order{margin:0}#order::after{display:none}.item{font-size:min(12cqh,18cqw)}.coin{width:min(14cqh,18cqw);font-size:min(7cqh,8cqw)}.coin.c2{width:min(16cqh,20cqw)}.coin.c5,.coin.c10{width:min(20cqh,24cqw)}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#who{flex-direction:row-reverse;gap:16px;align-items:center;justify-content:center}#who .bloop{height:34cqh}#order{margin:0;padding:8px 14px}#order::after{display:none}#desk{min-height:0;padding:5px 12px}#tray{min-height:48px}#till{padding:8px;gap:4px}#bill{font-size:15px;line-height:1.15;padding:4px 14px}.coin{width:46px;font-size:20px;border-width:5px}.coin.c2{width:50px}.coin.c5,.coin.c10{width:74px}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="who"></div>
+  <div id="shop"></div>
+  <div id="till" hidden><div id="bill"></div><div id="coins"></div></div>
+  <div id="desk"><div id="tray"></div><span id="count"></span><button class="big" id="ok"></button></div>
+</main>
+<script src="kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
